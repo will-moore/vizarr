@@ -1,0 +1,23 @@
+name: Dev Deploy
+on:
+  push:
+    branches:
+      - dev-pages
+  workflow_dispatch:
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4.2.1
+        with:
+          persist-credentials: false
+
+      - name: Install and Build 🔧
+        run: |
+          pnpm install
+          pnpm build
+      - name: Deploy 🚀
+        uses: JamesIves/github-pages-deploy-action@v4.6.8
+        with:
+          folder: dist
